@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 — Anastasia's Calendar</title>
+    <title>2026-2027 — Anastasia's Calendar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,6 +25,8 @@
             --pkg-anastasia-text: #0f766e;
             --pkg-anastasia-2-bg: #fce7f3;
             --pkg-anastasia-2-text: #9d174d;
+            --pkg-anastasia-3-bg: #e0f2fe;
+            --pkg-anastasia-3-text: #0369a1;
         }
         body {
             background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
@@ -39,6 +41,11 @@
         .pkg-anastasia-2 { 
             background-color: var(--pkg-anastasia-2-bg); 
             color: var(--pkg-anastasia-2-text); 
+            font-weight: 700; 
+        }
+        .pkg-anastasia-3 { 
+            background-color: var(--pkg-anastasia-3-bg); 
+            color: var(--pkg-anastasia-3-text); 
             font-weight: 700; 
         }
         .weekend {
@@ -79,13 +86,28 @@
             background-color: #db2777;
             border-radius: 50%;
         }
+        .anastasia-lesson-3 {
+            box-shadow: inset 0 0 0 2px #0284c7;
+            font-weight: 800 !important;
+            position: relative;
+        }
+        .anastasia-lesson-3::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 5px;
+            height: 5px;
+            background-color: #0284c7;
+            border-radius: 50%;
+        }
     </style>
 </head>
 <body class="p-4 sm:p-8 font-sans antialiased">
     <div class="max-w-7xl mx-auto">
         <header class="mb-8 text-center flex flex-col items-center justify-center gap-3">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-teal-600 text-white font-extrabold rounded-full text-sm shadow-md shadow-teal-600/20 tracking-wider">
-                <span>2026</span>
+                <span>2026-2027</span>
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold text-teal-950 tracking-tight">Anastasia's Calendar</h1>
         </header>
@@ -95,16 +117,16 @@
         </main>
 
         <footer class="mt-12 text-center text-xs font-medium text-teal-700/70">
-            © 2026 Anastasia's Calendar • English Lessons Schedule
+            © 2026-2027 Anastasia's Calendar • English Lessons Schedule
         </footer>
     </div>
 
     <script>
-        const year = 2026;
-        const months = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+        // 13 месяцев (с января 2026 по январь 2027)
+        const months = ["Январь 2026","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь","Январь 2027"];
         const weekDays = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 
-        // Пакет 1: 13 октября – 6 ноября (20 рабочих дней)
+        // Пакет 1: 13 октября – 6 ноября
         const anastasiaPackageDays = [
             "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16",
             "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23",
@@ -112,13 +134,24 @@
             "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06"
         ];
 
-        // Пакет 2: 10 ноября – 7 декабря (20 рабочих дней)
+        // Пакет 2: 10 ноября – 7 декабря
         const anastasiaPackage2Days = [
             "2026-11-10","2026-11-11","2026-11-12","2026-11-13",
             "2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20",
             "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27",
             "2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04",
             "2026-12-07"
+        ];
+
+        // Пакет 3: 8 декабря 2026 – 18 января 2027 (с учетом праздников)
+        const anastasiaPackage3Days = [
+            "2026-12-08","2026-12-09","2026-12-10","2026-12-11",
+            "2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18",
+            "2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25",
+            "2026-12-28","2026-12-29","2026-12-30","2026-12-31",
+            "2027-01-04","2027-01-05","2027-01-06","2027-01-08",
+            "2027-01-11","2027-01-12","2027-01-13","2027-01-14","2027-01-15",
+            "2027-01-18"
         ];
 
         function getDaysInMonth(y, m) { 
@@ -137,13 +170,24 @@
         function getPackageClass(dateStr) {
             if (anastasiaPackageDays.includes(dateStr)) return "pkg-anastasia";
             if (anastasiaPackage2Days.includes(dateStr)) return "pkg-anastasia-2";
+            if (anastasiaPackage3Days.includes(dateStr)) return "pkg-anastasia-3";
             return null;
         }
 
+        // Занятия: вт и пт. ВАЖНО: 1 января перенесено на 8 января.
         function isAnastasiaLesson(dateStr, dateObj) {
             const dayOfWeek = dateObj.getDay(); // 2 = Tuesday, 5 = Friday
-            if (dayOfWeek !== 2 && dayOfWeek !== 5) return false;
-            return getPackageClass(dateStr) !== null;
+            const pkgClass = getPackageClass(dateStr);
+            if (!pkgClass) return false;
+
+            // Если 1 января — это праздник, мы его пропускаем (он не должен быть занятием)
+            if (dateStr === "2027-01-01") return false;
+
+            // Добавляем перенесённое занятие на 8 января
+            if (dateStr === "2027-01-08") return true;
+
+            // Стандартные дни (вт/пт)
+            return dayOfWeek === 2 || dayOfWeek === 5;
         }
 
         function getCellClasses(dateStr, y, m, d) {
@@ -158,6 +202,7 @@
             if (isAnastasiaLesson(dateStr, dateObj)) {
                 if (pkgClass === "pkg-anastasia") classes.push("anastasia-lesson");
                 else if (pkgClass === "pkg-anastasia-2") classes.push("anastasia-lesson-2");
+                else if (pkgClass === "pkg-anastasia-3") classes.push("anastasia-lesson-3");
             }
             return classes.join(" ");
         }
@@ -166,16 +211,20 @@
             const container = document.getElementById("calendarGrid");
             container.innerHTML = "";
             
-            for (let m = 0; m < 12; m++) {
-                const daysInMonth = getDaysInMonth(year, m);
-                const startOffset = getStartOffset(year, m);
+            for (let m = 0; m < 13; m++) {
+                // Для m = 12 это январь 2027 года
+                const y = m === 12 ? 2027 : 2026;
+                const actualMonth = m === 12 ? 0 : m;
+
+                const daysInMonth = getDaysInMonth(y, actualMonth);
+                const startOffset = getStartOffset(y, actualMonth);
                 const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
                 
                 let cardHtml = `
                 <div class="bg-white/90 backdrop-blur rounded-2xl border border-teal-100 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden flex flex-col">
                     <div class="bg-teal-50 text-teal-900 text-center py-2.5 px-4 font-bold text-base tracking-wide flex items-center justify-between border-b border-teal-100">
                         <span>${months[m]}</span>
-                        <span class="text-xs text-teal-600 font-normal">2026</span>
+                        <span class="text-xs text-teal-600 font-normal">${y}</span>
                     </div>
                     <div class="p-3 flex-1 flex flex-col justify-center">
                         <table class="w-full border-separate border-spacing-1 text-center">
@@ -194,18 +243,18 @@
                     if (i % 7 === 0) cardHtml += "<tr>";
                     
                     if (i >= startOffset && day <= daysInMonth) {
-                        const dateStr = formatDate(year, m, day);
-                        const cls = getCellClasses(dateStr, year, m, day);
+                        const dateStr = formatDate(y, actualMonth, day);
+                        const cls = getCellClasses(dateStr, y, actualMonth, day);
                         cardHtml += `<td class="h-8 w-8 text-xs rounded-lg font-semibold transition-transform duration-150 align-middle ${cls}" title="${dateStr}">${day}</td>`;
                         day++;
                     } else {
-                        const prevMonth = m === 0 ? 11 : m - 1;
-                        const prevYear = m === 0 ? year - 1 : year;
+                        const prevMonth = actualMonth === 0 ? 11 : actualMonth - 1;
+                        const prevYear = actualMonth === 0 ? y - 1 : y;
                         const prevMonthDays = getDaysInMonth(prevYear, prevMonth);
                         let prevDay = prevMonthDays - (startOffset - i - 1);
                         if (prevDay <= 0) {
                             const prevPrevMonth = prevMonth === 0 ? 11 : prevMonth - 1;
-                            const prevPrevMonthDays = getDaysInMonth(prevMonth === 0 ? year - 1 : year, prevPrevMonth);
+                            const prevPrevMonthDays = getDaysInMonth(prevMonth === 0 ? y - 1 : y, prevPrevMonth);
                             prevDay = prevPrevMonthDays + prevDay;
                         }
                         cardHtml += `<td class="h-8 w-8 text-xs rounded-lg other-month align-middle">${prevDay}</td>`;
